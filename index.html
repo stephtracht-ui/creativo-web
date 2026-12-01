@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Creativo Agencia</title>
+<meta name="description" content="Creativo Agencia: agencia creativa de ventas y soluciones. Banners, stands, escenografías, interiorismo y eventos en textil y aluminio.">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Noche de recinto con la luz del logo: morado, magenta, naranja y turquesa.
+     Secciones oscuras alternadas con claras; la viñeta de colores marca cada capítulo. */
+  --night:#0E0C14;
+  --panel:#18141F;
+  --line:#2C2538;
+  --text:#F4F1F8;
+  --soft:#B8AFC8;
+  --paper:#F6F4F9;
+  --ink:#16121D;
+  --ink-soft:#544B62;
+  --rule:#DDD6E6;
+  --purple:#8B3FD3;
+  --magenta:#D63C8E;
+  --orange:#F2892E;
+  --teal:#2DBCB4;
+  --spectrum:linear-gradient(90deg,#8B3FD3 0%,#D63C8E 35%,#F2892E 65%,#2DBCB4 100%);
+  --display:"Archivo","Arial Narrow",Arial,sans-serif;
+  --body:"Instrument Sans","Helvetica Neue",Arial,sans-serif;
+  --wrap:1180px;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--night);color:var(--text);font-family:var(--body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--display);font-stretch:125%;text-transform:uppercase;line-height:1.02;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.5rem,7vw,5.8rem);font-weight:800;letter-spacing:-.01em}
+h2{font-size:clamp(1.7rem,3.6vw,2.9rem);font-weight:800}
+h3{font-size:1.02rem;font-weight:700;letter-spacing:.04em;line-height:1.25}
+p{margin:0;max-width:62ch}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:var(--display);font-stretch:125%;font-weight:600;font-size:.74rem;letter-spacing:.32em;text-transform:uppercase;color:var(--orange)}
+.eyebrow img{width:18px;height:auto}
+.lead{font-size:1.16rem;color:var(--soft)}
+.grad{background:var(--spectrum);-webkit-background-clip:text;background-clip:text;color:transparent}
+section{padding:92px 0;position:relative;overflow:hidden}
+.head{display:flex;flex-direction:column;gap:14px;margin-bottom:44px;position:relative}
+.light{background:var(--paper);color:var(--ink)}
+.light .lead,.light p{color:var(--ink-soft)}
+.light .eyebrow{color:#B4441A}
+.light h2,.light h3{color:var(--ink)}
+.band{background:var(--panel)}
+canvas.waves{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+section>.wrap{position:relative}
+
+/* Header */
+.top{position:sticky;top:0;z-index:20;background:rgba(14,12,20,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:24px;height:66px}
+.logo img{height:40px;width:auto}
+nav{display:flex;gap:22px;margin-left:auto}
+nav a{font-family:var(--display);font-stretch:112%;font-size:.74rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;white-space:nowrap;padding:6px 0;border-bottom:2px solid transparent;color:var(--soft)}
+nav a:hover{color:var(--text);border-color:var(--orange)}
+.btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--display);font-stretch:112%;font-weight:700;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;padding:14px 22px;border-radius:2px;background:var(--orange);color:#1A0F05;border:0;cursor:pointer;white-space:nowrap;transition:filter .15s,background .15s}
+.btn:hover{filter:brightness(1.1)}
+.btn.ghost{background:transparent;color:var(--text);box-shadow:inset 0 0 0 1.5px rgba(244,241,248,.6)}
+.btn.ghost:hover{background:rgba(244,241,248,.1)}
+.top .btn{padding:10px 16px;font-size:.72rem}
+
+/* Hero */
+.hero{padding:0;background:#07060B}
+.hero>img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,8,16,.96) 0%,rgba(10,8,16,.82) 45%,rgba(10,8,16,.25) 100%)}
+.hero .swirl{position:absolute;right:-90px;top:50%;transform:translateY(-50%);width:min(560px,52vw);z-index:1;opacity:.9}
+.hero .wrap{z-index:2;padding-top:100px;padding-bottom:104px;display:flex;flex-direction:column;gap:24px}
+.hero h1{max-width:11ch}
+.hero p{font-size:1.2rem;max-width:44ch;color:#E2DCEB}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.facts{position:relative;z-index:2;border-top:1px solid rgba(244,241,248,.18);background:rgba(10,8,16,.6)}
+.facts .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding-top:20px;padding-bottom:20px}
+.facts b{display:block;font-family:var(--display);font-stretch:125%;font-size:1.5rem;font-weight:800;font-variant-numeric:tabular-nums}
+.facts span{font-size:.9rem;color:var(--soft)}
+
+/* Clave */
+.clave{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.clave .txt{display:flex;flex-direction:column;gap:22px}
+.quote{font-family:var(--display);font-stretch:112%;font-weight:700;font-size:1.5rem;line-height:1.25;color:var(--ink);padding-left:20px;border-left:5px solid transparent;border-image:linear-gradient(var(--purple),var(--orange)) 1;max-width:24ch}
+.reto{background:var(--night);color:var(--text);padding:40px 36px;display:flex;flex-direction:column;gap:16px;position:relative;overflow:hidden}
+.reto img{position:absolute;right:-60px;bottom:-60px;width:240px;opacity:.35}
+.reto p{color:var(--text);font-family:var(--display);font-stretch:112%;font-weight:700;font-size:1.6rem;line-height:1.2;text-transform:uppercase;max-width:14ch;position:relative}
+.reto small{color:var(--orange);font-family:var(--display);font-weight:600;letter-spacing:.24em;text-transform:uppercase;font-size:.72rem;position:relative}
+
+/* Atraer conectar vender */
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.trio article{padding:28px 26px 30px;background:var(--panel);border:1px solid var(--line);display:flex;flex-direction:column;gap:12px;border-top:4px solid var(--c)}
+.trio h3{font-size:1.5rem;color:var(--c)}
+.trio p{color:var(--soft)}
+
+/* Materiales */
+.mat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.tile{position:relative;margin:0;overflow:hidden;background:#000}
+.tile img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.tile figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 14px 14px;background:linear-gradient(transparent,rgba(0,0,0,.85));font-family:var(--display);font-stretch:125%;font-weight:800;text-transform:uppercase;letter-spacing:.04em;font-size:1rem;color:#fff}
+.tela{display:grid;grid-template-columns:1fr 1.2fr;gap:48px;align-items:center;margin-top:72px}
+.tela .txt{display:flex;flex-direction:column;gap:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{font-family:var(--display);font-stretch:112%;font-weight:600;font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;padding:9px 14px;border:1px solid var(--line);border-radius:2px;background:var(--night)}
+.tela-pics{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tela-pics img{width:100%;height:100%;object-fit:cover;aspect-ratio:1}
+.tela-pics img:first-child{grid-row:span 2;aspect-ratio:auto}
+.texturas{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:72px;align-items:stretch}
+.texturas figure{margin:0;position:relative}
+.texturas img{width:100%;height:100%;aspect-ratio:4/3;object-fit:cover}
+.tex-txt{grid-column:1/-1;display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:6px}
+
+/* Sublimación */
+.subl{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.subl .txt{display:flex;flex-direction:column;gap:20px}
+.flow{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0;counter-reset:f}
+.flow li{counter-increment:f;display:grid;grid-template-columns:44px 1fr;gap:16px;align-items:center;padding:16px 0;border-top:1px solid var(--rule);font-family:var(--display);font-stretch:112%;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--ink)}
+.flow li::before{content:counter(f);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--ink);color:#fff;font-size:.9rem}
+.flow li:last-child::before{background:linear-gradient(135deg,var(--purple),var(--orange))}
+.subl figure{margin:0}
+.subl figure img{width:100%;aspect-ratio:4/3;object-fit:cover}
+
+/* Proceso */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.steps li{display:flex;flex-direction:column;gap:14px}
+.steps img{width:100%;aspect-ratio:16/10;object-fit:cover;border:1px solid var(--line)}
+.steps .n{font-family:var(--display);font-stretch:125%;font-weight:800;font-size:2.4rem;line-height:1;font-variant-numeric:tabular-nums}
+.steps li:nth-child(1) .n{color:var(--purple)}.steps li:nth-child(2) .n{color:var(--magenta)}.steps li:nth-child(3) .n{color:var(--orange)}.steps li:nth-child(4) .n{color:var(--teal)}
+
+/* Experiencia */
+.exp{display:grid;grid-template-columns:1fr 1.4fr;gap:56px;align-items:start}
+.exp .big{font-family:var(--display);font-stretch:125%;font-weight:800;font-size:clamp(5rem,11vw,8.5rem);line-height:.9;font-variant-numeric:tabular-nums}
+.exp .txt{display:flex;flex-direction:column;gap:18px}
+.records{display:flex;flex-direction:column}
+.records div{display:grid;grid-template-columns:180px 1fr;gap:24px;padding:24px 0;border-top:1px solid var(--rule)}
+.records div:last-child{border-bottom:1px solid var(--rule)}
+.records b{font-family:var(--display);font-stretch:125%;font-weight:800;font-size:1.15rem;text-transform:uppercase;color:var(--ink)}
+.records .stat{display:flex;gap:28px;flex-wrap:wrap;margin-top:10px}
+.records .stat span{font-family:var(--display);font-stretch:112%;font-weight:800;font-size:1.5rem;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.1}
+.records .stat small{display:block;font-family:var(--body);font-weight:400;font-size:.85rem;color:var(--ink-soft)}
+
+/* Proyectos */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.filters button{font-family:var(--display);font-stretch:112%;font-weight:600;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;padding:10px 14px;border:1px solid var(--line);background:transparent;color:var(--text);border-radius:2px;cursor:pointer}
+.filters button:hover{border-color:var(--orange)}
+.filters button[aria-pressed="true"]{background:var(--text);color:var(--night);border-color:var(--text)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;grid-auto-flow:dense}
+.card{position:relative;margin:0;background:#000;overflow:hidden;cursor:zoom-in;border:0;padding:0;text-align:left;color:#fff;font:inherit;display:block;width:100%}
+.card img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .5s}
+.card:hover img{transform:scale(1.04)}
+.card.wide{grid-column:span 2}
+.card.wide img{aspect-ratio:8/3.05}
+.card .cap{position:absolute;left:0;right:0;bottom:0;padding:44px 16px 14px;background:linear-gradient(transparent,rgba(0,0,0,.85));display:flex;flex-direction:column;gap:2px}
+.card .cat{font-family:var(--display);font-stretch:125%;font-size:.62rem;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:var(--orange)}
+.card .name{font-family:var(--display);font-stretch:112%;font-weight:700;font-size:1rem;text-transform:uppercase;letter-spacing:.03em}
+.card[hidden]{display:none}
+.also{margin-top:22px;font-size:.95rem;color:var(--soft);max-width:none;min-height:1.6em}
+dialog{border:0;padding:0;background:#0A0910;color:#fff;max-width:min(1100px,94vw);max-height:92vh}
+dialog::backdrop{background:rgba(6,4,12,.88)}
+dialog img{max-height:78vh;width:auto;margin:0 auto}
+dialog .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 16px}
+dialog button{font-family:var(--display);font-weight:700;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5);padding:8px 12px;cursor:pointer;border-radius:2px}
+
+/* Lo que hacemos */
+.what{display:flex;flex-wrap:wrap;gap:6px 20px;font-family:var(--display);font-stretch:112%;font-weight:700;text-transform:uppercase;font-size:clamp(1.05rem,2.1vw,1.55rem);line-height:1.35;color:var(--ink)}
+.what span:nth-child(4n+2){color:var(--purple)}.what span:nth-child(4n+3){color:#B4441A}.what span:nth-child(4n){color:#13817B}
+
+/* Contacto */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.contact .txt{display:flex;flex-direction:column;gap:20px}
+.contact .txt>img{width:260px}
+.phone{font-family:var(--display);font-stretch:125%;font-weight:800;font-size:clamp(1.8rem,3.6vw,2.7rem);font-variant-numeric:tabular-nums;text-decoration:none}
+.links{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.links li{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:.98rem}
+.links b{font-family:var(--display);font-stretch:112%;font-weight:600;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);padding-top:3px}
+.links a{text-decoration:none;border-bottom:1px solid var(--line)}
+.links a:hover{border-color:var(--orange)}
+form{display:flex;flex-direction:column;gap:16px;background:var(--panel);border:1px solid var(--line);padding:28px}
+label{display:flex;flex-direction:column;gap:6px;font-family:var(--display);font-stretch:112%;font-weight:600;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+input,select,textarea{font:inherit;font-family:var(--body);font-size:1rem;letter-spacing:0;text-transform:none;padding:12px;border:1px solid var(--line);border-radius:2px;background:var(--night);color:var(--text);width:100%}
+textarea{min-height:110px;resize:vertical}
+form small{font-size:.86rem;color:var(--soft)}
+footer{background:#07060B;color:var(--soft);padding:36px 0;font-size:.9rem;border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between}
+footer img{height:44px}
+.spectrum-rule{height:4px;background:var(--spectrum)}
+
+@media (max-width:900px){
+  section{padding:64px 0}
+  .clave,.tela,.subl,.exp,.contact{grid-template-columns:1fr;gap:36px}
+  .trio{grid-template-columns:1fr}
+  .mat-grid,.steps{grid-template-columns:1fr 1fr}
+  .grid{grid-template-columns:1fr 1fr}
+  .top nav{display:none}
+  .top .btn{margin-left:auto}
+  .hero .swirl{opacity:.35;right:-160px}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  .wrap{padding:0 18px}
+  .grid,.texturas{grid-template-columns:1fr}
+  .card.wide{grid-column:auto}
+  .card.wide img{aspect-ratio:4/3}
+  .facts .wrap{grid-template-columns:1fr;gap:12px}
+  .hero .wrap{padding-top:64px;padding-bottom:64px}
+  .records div,.links li{grid-template-columns:1fr;gap:6px}
+  .logo img{height:34px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card img{transition:none}}
+
+/* Marca de agua de vista previa */
+body::after{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22520%22%20height%3D%22300%22%20viewBox%3D%220%200%20520%20300%22%3E%3Cg%20transform%3D%22rotate%28-24%20260%20150%29%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-weight%3D%22700%22%20fill%3D%22rgb%28150%2C140%2C172%29%22%20fill-opacity%3D%220.2%22%3E%3Ctext%20x%3D%2220%22%20y%3D%22130%22%20font-size%3D%2230%22%20letter-spacing%3D%224%22%3EVISTA%20PREVIA%3C/text%3E%3Ctext%20x%3D%2220%22%20y%3D%22170%22%20font-size%3D%2218%22%20letter-spacing%3D%223%22%3ESTEPHANIE%20TRACHTMAN%20%C2%B7%20EN%20REVISI%C3%93N%3C/text%3E%3C/g%3E%3C/svg%3E");background-repeat:repeat}
+.preview-bar{position:fixed;left:0;right:0;bottom:0;z-index:61;background:rgba(14,12,20,.92);border-top:2px solid var(--orange);color:var(--text);font-family:var(--display);font-stretch:112%;font-weight:700;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;text-align:center;padding:10px 16px}
+body{padding-bottom:44px}
+img{-webkit-user-drag:none;user-select:none}
+</style>
+</head>
+<body>
+<div class="preview-bar" role="note">Versión en revisión · Diseño de Stephanie Trachtman · No autorizada para uso final</div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#inicio" aria-label="Creativo Agencia, inicio"><img src="img/logo-claro.png" alt="Creativo Agencia"></a>
+    <nav aria-label="Secciones">
+      <a href="#clave">Nosotros</a>
+      <a href="#materiales">Aluminio y tela</a>
+      <a href="#proceso">Proceso</a>
+      <a href="#proyectos">Proyectos</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <a class="btn" href="https://wa.me/525546369681" target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="inicio">
+  <img class="bg" src="img/proyecciones.jpg" alt="">
+  <img class="swirl" src="img/swirl.png" alt="">
+  <div class="wrap">
+    <span class="eyebrow">Agencia creativa de ventas y soluciones</span>
+    <h1>Dando vida a tu <span class="grad">visión</span></h1>
+    <p>Comercializamos banners, stands, escenografías, interiorismo y eventos en textil y aluminio para que tu marca atraiga, conecte y venda.</p>
+    <div class="cta">
+      <a class="btn" href="#contacto">Cotiza tu proyecto</a>
+      <a class="btn ghost" href="#proyectos">Ver proyectos</a>
+    </div>
+  </div>
+  <div class="facts">
+    <div class="wrap">
+      <div><b>10 años</b><span>de experiencia de nuestro equipo</span></div>
+      <div><b>8,500 m²</b><span>récord de montaje en 48 horas</span></div>
+      <div><b>Aluminio y tela</b><span>soluciones que se adaptan a tu marca</span></div>
+    </div>
+  </div>
+</section>
+<div class="spectrum-rule"></div>
+
+<section class="light" id="clave">
+  <div class="wrap clave">
+    <div class="txt">
+      <span class="eyebrow"><img src="img/swirl.png" alt="">Nuestra clave</span>
+      <h2>Pensar y solucionar diferente</h2>
+      <p class="quote">“Cada reto de tu marca merece una solución creativa.”</p>
+      <p class="lead">Buscamos siempre el mejor costo beneficio: diseños que se ven bien, se montan rápido y cuidan tu presupuesto.</p>
+    </div>
+    <div class="reto">
+      <small>Cómo trabajamos</small>
+      <p>Tú traes el reto. Nosotros, la solución.</p>
+      <img src="img/swirl.png" alt="">
+    </div>
+  </div>
+</section>
+
+<section id="ayudamos">
+  <canvas class="waves" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Cómo ayudamos</span>
+      <h2>Creatividad con un objetivo: vender</h2>
+    </div>
+    <div class="trio">
+      <article style="--c:#B57BEA"><h3>Atraer</h3><p>Hacemos que tu marca se vea primero.</p></article>
+      <article style="--c:#2DBCB4"><h3>Conectar</h3><p>Creamos experiencias que tu público recuerda.</p></article>
+      <article style="--c:#F2892E"><h3>Vender</h3><p>Llevamos cada idea a una solución que impulsa tu negocio.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="materiales">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Nuestro objetivo</span>
+      <h2>Transformar el mundo del diseño con <span class="grad">aluminio y tela</span></h2>
+      <p class="lead">¿Por qué aluminio? Porque son soluciones que se adaptan a tu marca.</p>
+    </div>
+    <div class="mat-grid">
+      <figure class="tile"><img src="img/modular.jpg" alt="Estructuras modulares de aluminio"><figcaption>Modular</figcaption></figure>
+      <figure class="tile"><img src="img/ligero.jpg" alt="Estructura orgánica ligera iluminada"><figcaption>Ligero y moldeable</figcaption></figure>
+      <figure class="tile"><img src="img/estructural.jpg" alt="Domo estructural de aluminio en montaje"><figcaption>Estructural</figcaption></figure>
+      <figure class="tile"><img src="img/aluminio.jpg" alt="Perfiles de aluminio"><figcaption>Resistente</figcaption></figure>
+    </div>
+
+    <div class="tela">
+      <div class="txt">
+        <span class="eyebrow">¿Por qué tela?</span>
+        <h2>Ligera, portátil y llena de color</h2>
+        <p class="lead">La tela permite formas orgánicas, colores intensos y texturas, y se reutiliza en varias campañas.</p>
+        <div class="chips"><span>Portátil</span><span>Colores</span><span>Formas orgánicas</span><span>Texturas</span><span>Reutilizable</span><span>Ligera</span></div>
+      </div>
+      <div class="tela-pics">
+        <img src="img/tela-formas.jpg" alt="Tela en espiral de colores">
+        <img src="img/tela-textura.jpg" alt="Tela con estampado de líneas">
+        <img src="img/tela-colores.jpg" alt="Telas de colores">
+      </div>
+    </div>
+
+    <div class="texturas">
+      <div class="tex-txt"><div><span class="eyebrow">Estrategias clave</span><h2 style="margin-top:12px">Texturas reales</h2></div></div>
+      <figure><img src="img/texturas.jpg" alt="Tiras de tela de colores sobre un sombrero tejido"></figure>
+      <figure><img src="img/michoacan.jpg" alt="Stand de Michoacán con texturas en tela"></figure>
+    </div>
+  </div>
+</section>
+
+<section class="light" id="sublimacion">
+  <div class="wrap subl">
+    <div class="txt">
+      <span class="eyebrow"><img src="img/swirl.png" alt="">Sublimación en tela</span>
+      <h2>Tu marca con el color exacto</h2>
+      <p class="lead">Imprimimos tu diseño en papel y lo transferimos a la tela con presión y calor, así el color queda igual al de tu marca.</p>
+      <ol class="flow">
+        <li>Papel impreso</li>
+        <li>Presión + calor</li>
+        <li>Rollo de tela</li>
+        <li>Igualación de color</li>
+      </ol>
+    </div>
+    <figure><img src="img/color-exacto.jpg" alt="Abanico de colores para igualación"></figure>
+  </div>
+</section>
+
+<section id="proceso">
+  <canvas class="waves" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Proceso creativo</span>
+      <h2>De la idea a la solución</h2>
+    </div>
+    <ol class="steps">
+      <li><img src="img/paso-boceto.jpg" alt="Boceto de una forma orgánica"><span class="n">01</span><h3>Boceto</h3></li>
+      <li><img src="img/paso-render.jpg" alt="Render de la forma"><span class="n">02</span><h3>Render</h3></li>
+      <li><img src="img/paso-planos.jpg" alt="Planos técnicos de la estructura"><span class="n">03</span><h3>Planos</h3></li>
+      <li><img src="img/paso-resultado.jpg" alt="Resultado final en tela de colores"><span class="n">04</span><h3>Resultado</h3></li>
+    </ol>
+  </div>
+</section>
+
+<section class="light" id="experiencia">
+  <div class="wrap exp">
+    <div class="txt">
+      <span class="eyebrow"><img src="img/swirl.png" alt="">Nuestra experiencia</span>
+      <h2>Experiencia probada, a la medida de tu proyecto</h2>
+      <p class="big grad">10</p>
+      <p class="lead">años de experiencia de nuestro equipo.</p>
+    </div>
+    <div class="records">
+      <div><b>Zaha Hadid</b><p>Proyecto de nuestro portafolio.</p></div>
+      <div><b>Grainger</b><div><p>Récord de montaje.</p><div class="stat"><span>8,500 m²<small>de superficie</small></span><span>30<small>personas</small></span><span>48 h<small>de montaje</small></span></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="proyectos">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Proyectos realizados por nuestro equipo</span>
+      <h2>Soluciones para cada objetivo de venta</h2>
+    </div>
+    <div class="filters" id="filters" role="group" aria-label="Filtrar proyectos por categoría"></div>
+    <div class="grid" id="grid"></div>
+    <p class="also" id="also"></p>
+  </div>
+</section>
+
+<section class="light" id="servicios">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow"><img src="img/swirl.png" alt="">Lo que hacemos</span>
+    </div>
+    <p class="what"><span>Stands</span><span>Banners</span><span>Colgantes</span><span>Expos</span><span>Estudios</span><span>Escenarios</span><span>Formas orgánicas</span><span>Gigantismo</span><span>Proyección e iluminación</span><span>Arcos</span><span>Arquitectura comercial</span><span>Interiores</span><span>Exteriores</span><span>Cajas de luz</span><span>Retail</span><span>Navidad</span><span>Eventos sociales</span></p>
+  </div>
+</section>
+
+<section class="band" id="contacto">
+  <canvas class="waves" aria-hidden="true"></canvas>
+  <div class="wrap contact">
+    <div class="txt">
+      <img src="img/logo-claro.png" alt="Creativo Agencia">
+      <h2>La mejor opción a tus necesidades</h2>
+      <p class="lead">Info y cotizaciones</p>
+      <a class="phone" href="https://wa.me/525546369681" target="_blank" rel="noopener">55 4636 9681</a>
+      <ul class="links">
+        <li><b>WhatsApp</b><a href="https://wa.me/525546369681" target="_blank" rel="noopener">55 4636 9681</a></li>
+        <li><b>Instagram</b><a href="https://www.instagram.com/creativo.agencia12" target="_blank" rel="noopener">@creativo.agencia12</a></li>
+        <li><b>Facebook</b><span>Agencia Creativo</span></li>
+        <li><b>Correo</b><span>creativo.agencia12@gmail.com</span></li>
+      </ul>
+    </div>
+    <form id="form" novalidate>
+      <label for="f-nombre">Nombre<input id="f-nombre" name="nombre" autocomplete="name" placeholder="Tu nombre"></label>
+      <label for="f-empresa">Empresa o marca<input id="f-empresa" name="empresa" autocomplete="organization" placeholder="Nombre de tu empresa"></label>
+      <label for="f-tipo">Tipo de proyecto
+        <select id="f-tipo" name="tipo">
+          <option>Stand para expo o feria</option>
+          <option>Banners y colgantes</option>
+          <option>Gigantismo</option>
+          <option>Arcos</option>
+          <option>Proyección e iluminación</option>
+          <option>Arquitectura comercial o retail</option>
+          <option>Exteriores y carpas</option>
+          <option>Cajas de luz</option>
+          <option>Escenario o evento</option>
+          <option>Otro</option>
+        </select>
+      </label>
+      <label for="f-msg">Mensaje<textarea id="f-msg" name="msg" placeholder="Fecha, lugar y medidas del espacio"></textarea></label>
+      <a class="btn" id="send" href="https://wa.me/525546369681" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+      <small>Se abre WhatsApp con tu mensaje listo para mandar al 55 4636 9681.</small>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="img/logo-claro.png" alt="Creativo Agencia">
+    <span>Transformando el mundo del diseño con aluminio y tela.</span>
+    <span>agenciacreativo.com.mx · 55 4636 9681</span>
+  </div>
+</footer>
+
+<dialog id="lb" aria-label="Proyecto ampliado">
+  <img id="lb-img" alt="">
+  <div class="bar"><span id="lb-cap"></span><button type="button" id="lb-close">Cerrar</button></div>
+</dialog>
+
+<script>
+const ALSO={
+ "Stands":"También: Banco Azteca, Zapata, Ortiz Gaming y Freightliner.",
+ "Arcos":"También: Disney, Dale Mixx y FORUM Culiacán.",
+ "Gigantismo":"También: Alebrijes, Tigre y Perro Zapata.",
+ "Proyección e iluminación":"También: Convención Comex y Planetario Adler.",
+ "Arquitectura comercial":"También: Dr. Pepper, Dufry y tapiales en Aeropuerto GDL.",
+ "Exteriores":"También: carpas Mitsubishi, Corona y Heineken F1.",
+ "Cajas de luz":"También: tienda Levi’s y Grito 16 de Septiembre."
+};
+const P=[
+ ["Stands","Caliente","caliente.jpg","Stand de Caliente con gráfica roja",1],
+ ["Stands","Banco Azteca","banco-azteca.jpg","Stand de Banco Azteca"],
+ ["Stands","Zapata","zapata-stand.jpg","Stand de Zapata con perro rojo"],
+ ["Stands","Star Trek Prodigy Booth","star-trek.jpg","Booth de Star Trek Prodigy"],
+ ["Stands","Dell 2025","dell.jpg","Stand de Dell 2025"],
+ ["Stands","Paramount+","paramount.jpg","Stand de Paramount+ con colgante circular"],
+ ["Arcos","Dog Chow","arco-dogchow.jpg","Arco de bienvenida de Dog Chow",1],
+ ["Banners","Banners en vialidad","banners-autopista.jpg","Banners amarillos a lo largo de una autopista"],
+ ["Banners","Banderas publicitarias","banners-coca.jpg","Banderas publicitarias rojas"],
+ ["Banners","Banderas tipo vela","banners-flags.jpg","Banderas tipo vela de varias marcas"],
+ ["Gigantismo","Catrinas","catrinas.jpg","Catrinas monumentales en un parque"],
+ ["Gigantismo","Tigre","tigre.jpg","Tigre monumental junto a un árbol de Navidad"],
+ ["Gigantismo","Perro Zapata","perro-zapata.jpg","Perro rojo monumental"],
+ ["Gigantismo","Alebrijes","alebrijes.jpg","Alebrijes de colores a gran escala"],
+ ["Proyección e iluminación","Nescafé","nescafe.jpg","Instalación iluminada de Nescafé"],
+ ["Proyección e iluminación","Proyecciones","proyecciones.jpg","Escenario con proyecciones y pantalla circular",1],
+ ["Arquitectura comercial","Chedraui","chedraui.jpg","Sección de vinos en Chedraui"],
+ ["Arquitectura comercial","Dr. Pepper","drpepper.jpg","Stand de Dr. Pepper con arcos"],
+ ["Arquitectura comercial","Dufry, aeropuerto","dufry.jpg","Espacio comercial de Dufry en aeropuerto"],
+ ["Arquitectura comercial","Tapiales, Aeropuerto GDL","tapiales.jpg","Tapiales en el Aeropuerto de Guadalajara"],
+ ["Exteriores","Speed Lounge","speed-lounge.jpg","Velarias blancas y amarillas del Speed Lounge",1],
+ ["Exteriores","Carpas y velarias","carpas.jpg","Carpas iluminadas en exterior"],
+ ["Exteriores","Carpas Mitsubishi","carpas-mitsubishi.jpg","Carpas negras de Mitsubishi"],
+ ["Cajas de luz","Lámparas Mercedes Benz","lamparas.jpg","Lámparas iluminadas de noche"],
+ ["Cajas de luz","Cajas de luz retail","cajas-retail.jpg","Cajas de luz en tienda"],
+ ["Cajas de luz","Cajas de luz Coyoacán","cajas-coyoacan.jpg","Cajas de luz publicitarias de Coyoacán",1]
+];
+const grid=document.getElementById('grid'),filters=document.getElementById('filters'),also=document.getElementById('also');
+const cats=["Todos",...new Set(P.map(p=>p[0]))];
+P.forEach(([cat,name,src,alt,wide])=>{
+  const b=document.createElement('button');b.type='button';b.className='card'+(wide?' wide':'');b.dataset.cat=cat;
+  b.innerHTML=`<img src="img/${src}" alt="${alt}" loading="lazy"><span class="cap"><span class="cat">${cat}</span><span class="name">${name}</span></span>`;
+  b.addEventListener('click',()=>{const d=document.getElementById('lb');const i=document.getElementById('lb-img');i.src='img/'+src;i.alt=alt;document.getElementById('lb-cap').textContent=cat+' · '+name;d.showModal();});
+  grid.appendChild(b);
+});
+function pick(c){
+  filters.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.textContent===c));
+  grid.querySelectorAll('.card').forEach(k=>{k.hidden=c!=="Todos"&&k.dataset.cat!==c;});
+  also.textContent=c==="Todos"?"También hemos trabajado con Disney, Comex, Planetario Adler, Ortiz Gaming, Freightliner, Corona, Heineken F1 y Levi’s.":(ALSO[c]||"");
+}
+cats.forEach(c=>{const b=document.createElement('button');b.type='button';b.textContent=c;b.addEventListener('click',()=>pick(c));filters.appendChild(b);});
+pick("Todos");
+const lb=document.getElementById('lb');
+document.getElementById('lb-close').addEventListener('click',()=>lb.close());
+lb.addEventListener('click',e=>{if(e.target===lb)lb.close();});
+
+const send=document.getElementById('send'),form=document.getElementById('form');
+function upd(){
+  const v=id=>document.getElementById(id).value.trim();
+  let t='Hola, Creativo. ';
+  if(v('f-nombre'))t+='Soy '+v('f-nombre')+(v('f-empresa')?' de '+v('f-empresa'):'')+'. ';
+  t+='Me interesa cotizar: '+v('f-tipo')+'.';
+  if(v('f-msg'))t+=' '+v('f-msg');
+  send.href='https://wa.me/525546369681?text='+encodeURIComponent(t);
+}
+form.addEventListener('input',upd);form.addEventListener('submit',e=>e.preventDefault());upd();
+
+// Ondas de luz con los colores del logo
+const COLS=[[139,63,211],[214,60,142],[242,137,46],[45,188,180]];
+function waves(){
+  document.querySelectorAll('canvas.waves').forEach((c,k)=>{
+    const r=c.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2);
+    c.width=r.width*d;c.height=r.height*d;const x=c.getContext('2d');x.scale(d,d);
+    const W=r.width,H=r.height,n=40;
+    for(let i=0;i<n;i++){
+      const t=i/(n-1);x.beginPath();
+      for(let px=0;px<=W;px+=8){
+        const u=px/W;
+        const y=H*(k%2?0.2:0.82)+(t-.5)*H*.28*(.4+Math.sin(u*3.1+k)*.6)+Math.sin(u*5.2+t*2.4+k*2)*H*.08+Math.sin(u*11+t*5)*6;
+        px?x.lineTo(px,y):x.moveTo(px,y);
+      }
+      const g=x.createLinearGradient(0,0,W,0);
+      COLS.forEach((cc,j)=>g.addColorStop(j/3,`rgba(${cc},${.08+.22*Math.sin(t*Math.PI)})`));
+      x.strokeStyle=g;x.lineWidth=1;x.stroke();
+    }
+  });
+}
+waves();let rt;window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(waves,150);});
+document.addEventListener("contextmenu",e=>{if(e.target.tagName==="IMG")e.preventDefault();});
+</script>
+</body>
+</html>
