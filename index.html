@@ -254,28 +254,39 @@ img{-webkit-user-drag:none;user-select:none}
 
 <main>
 <section class="hero" id="inicio" aria-roledescription="carrusel" aria-label="Productos insignia">
-  <div class="slide on" role="group" aria-roledescription="diapositiva" aria-label="1 de 3">
+  <div class="slide on" role="group" aria-roledescription="diapositiva" aria-label="1 de 5">
     <img class="bg" src="img/carrusel/stands.jpg" alt="Stand de exposición con mostrador, sala y gráficos de la marca">
     <div class="wrap">
-      <span class="eyebrow">Producto insignia 01</span>
       <h1 class="htitle">Stands para <span class="grad">expos y ferias</span></h1>
       <p>Diseñamos, fabricamos y montamos tu stand en aluminio y tela, a la medida de tu marca y de tu espacio.</p>
     </div>
   </div>
-  <div class="slide" role="group" aria-roledescription="diapositiva" aria-label="2 de 3" aria-hidden="true">
+  <div class="slide" role="group" aria-roledescription="diapositiva" aria-label="2 de 5" aria-hidden="true">
     <img class="bg" src="img/carrusel/colgantes.jpg" alt="Estructura colgante cuadrada con iluminación de colores sobre un stand" loading="lazy">
     <div class="wrap">
-      <span class="eyebrow">Producto insignia 02</span>
       <h2 class="htitle">Estructuras <span class="grad">colgantes</span></h2>
       <p>Tu marca a la vista desde cualquier punto del recinto, con piezas ligeras que se cuelgan y se iluminan.</p>
     </div>
   </div>
-  <div class="slide" role="group" aria-roledescription="diapositiva" aria-label="3 de 3" aria-hidden="true">
+  <div class="slide" role="group" aria-roledescription="diapositiva" aria-label="3 de 5" aria-hidden="true">
     <img class="bg" src="img/carrusel/domos.jpg" alt="Domo geodésico blanco con lounge en su interior en una expo" loading="lazy">
     <div class="wrap">
-      <span class="eyebrow">Producto insignia 03</span>
       <h2 class="htitle">Domos y <span class="grad">formas</span></h2>
       <p>Espacios envolventes que nadie pasa de largo: domos, túneles y formas orgánicas en tela.</p>
+    </div>
+  </div>
+  <div class="slide" role="group" aria-roledescription="diapositiva" aria-label="4 de 5" aria-hidden="true">
+    <img class="bg" src="img/carrusel/banners.jpg" alt="Banners de tela curvos y bandera tipo pluma en una tienda" loading="lazy">
+    <div class="wrap">
+      <h2 class="htitle">Banners y <span class="grad">displays</span></h2>
+      <p>Piezas de tela ligeras y fáciles de armar para tiendas, eventos y puntos de venta.</p>
+    </div>
+  </div>
+  <div class="slide" role="group" aria-roledescription="diapositiva" aria-label="5 de 5" aria-hidden="true">
+    <img class="bg" src="img/carrusel/cajas-luz.jpg" alt="Cubo luminoso colgante y exhibidores iluminados en una expo" loading="lazy">
+    <div class="wrap">
+      <h2 class="htitle">Cajas de <span class="grad">luz</span></h2>
+      <p>Gráficos iluminados que destacan tu producto en retail, expos y lanzamientos.</p>
     </div>
   </div>
   <div class="wrap hero-cta">
@@ -285,7 +296,7 @@ img{-webkit-user-drag:none;user-select:none}
     </div>
     <div class="ctrl">
       <button type="button" class="arrow" id="prev" aria-label="Anterior">&#8592;</button>
-      <div class="dots" role="tablist" aria-label="Elegir producto"><button type="button" aria-label="Stands" aria-current="true"></button><button type="button" aria-label="Estructuras colgantes"></button><button type="button" aria-label="Domos y formas"></button></div>
+      <div class="dots" role="tablist" aria-label="Elegir producto"><button type="button" aria-label="Stands" aria-current="true"></button><button type="button" aria-label="Estructuras colgantes"></button><button type="button" aria-label="Domos y formas"></button><button type="button" aria-label="Banners y displays"></button><button type="button" aria-label="Cajas de luz"></button></div>
       <button type="button" class="arrow" id="next" aria-label="Siguiente">&#8594;</button>
     </div>
   </div>
@@ -544,9 +555,9 @@ document.addEventListener("contextmenu",e=>{if(e.target.tagName==="IMG")e.preven
 <script>
 (()=>{const S=[...document.querySelectorAll('.hero .slide')],D=[...document.querySelectorAll('.dots button')];let i=0,t;
 const go=n=>{i=(n+S.length)%S.length;S.forEach((s,k)=>{s.classList.toggle('on',k===i);s.setAttribute('aria-hidden',k===i?'false':'true')});D.forEach((d,k)=>d.setAttribute('aria-current',k===i))};
-const play=()=>{clearInterval(t);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)t=setInterval(()=>go(i+1),6000)};
+const play=()=>{clearInterval(t);t=setInterval(()=>go(i+1),6000)};
 document.getElementById('next').onclick=()=>{go(i+1);play()};document.getElementById('prev').onclick=()=>{go(i-1);play()};
-D.forEach((d,k)=>d.onclick=()=>{go(k);play()});const h=document.querySelector('.hero');h.addEventListener('mouseenter',()=>clearInterval(t));h.addEventListener('mouseleave',play);play();})();
+D.forEach((d,k)=>d.onclick=()=>{go(k);play()});play();})();
 </script>
 </body>
 </html>
