@@ -73,11 +73,22 @@ nav a:hover{color:var(--text);border-color:var(--orange)}
 
 /* Hero */
 .hero{padding:0;background:#07060B}
-.hero>img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,8,16,.96) 0%,rgba(10,8,16,.82) 45%,rgba(10,8,16,.25) 100%)}
+.hero{min-height:min(88vh,760px);display:flex;flex-direction:column;justify-content:flex-end}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity .9s ease;pointer-events:none}
+.slide.on{opacity:1;pointer-events:auto}
+.slide img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.04);transition:transform 7s ease}
+.slide.on img.bg{transform:scale(1)}
+.slide::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,8,16,.92) 0%,rgba(10,8,16,.7) 42%,rgba(10,8,16,.1) 100%)}
+.slide .wrap{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:center;gap:20px;padding-top:80px;padding-bottom:150px}
+.htitle{font-size:clamp(2.4rem,6vw,4.6rem);max-width:12ch}
+.hero-cta{position:relative;z-index:3;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;padding-bottom:48px}
+.ctrl{display:flex;align-items:center;gap:14px}
+.arrow{width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(244,241,248,.6);background:rgba(10,8,16,.4);color:#fff;font-size:1.1rem;cursor:pointer}
+.arrow:hover{background:rgba(244,241,248,.15)}
+.dots{display:flex;gap:8px}
+.dots button{width:28px;height:4px;border:0;padding:0;background:rgba(244,241,248,.35);cursor:pointer}
+.dots button[aria-current="true"]{background:var(--orange)}
 .hero .swirl{position:absolute;right:-90px;top:50%;transform:translateY(-50%);width:min(560px,52vw);z-index:1;opacity:.9}
-.hero .wrap{z-index:2;padding-top:100px;padding-bottom:104px;display:flex;flex-direction:column;gap:24px}
-.hero h1{max-width:11ch}
 .hero p{font-size:1.2rem;max-width:44ch;color:#E2DCEB}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
 .facts{position:relative;z-index:2;border-top:1px solid rgba(244,241,248,.18);background:rgba(10,8,16,.6)}
@@ -209,11 +220,12 @@ footer img{height:44px}
   .card.wide{grid-column:auto}
   .card.wide img{aspect-ratio:4/3}
   .facts .wrap{grid-template-columns:1fr;gap:12px}
-  .hero .wrap{padding-top:64px;padding-bottom:64px}
+  .slide .wrap{padding-top:56px;padding-bottom:200px}
+  .hero{min-height:640px}
   .records div,.links li{grid-template-columns:1fr;gap:6px}
   .logo img{height:34px}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card img{transition:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card img,.slide,.slide img.bg{transition:none}}
 
 /* Marca de agua de vista previa */
 body::after{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22520%22%20height%3D%22300%22%20viewBox%3D%220%200%20520%20300%22%3E%3Cg%20transform%3D%22rotate%28-24%20260%20150%29%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-weight%3D%22700%22%20fill%3D%22rgb%28150%2C140%2C172%29%22%20fill-opacity%3D%220.2%22%3E%3Ctext%20x%3D%2220%22%20y%3D%22130%22%20font-size%3D%2230%22%20letter-spacing%3D%224%22%3EVISTA%20PREVIA%3C/text%3E%3Ctext%20x%3D%2220%22%20y%3D%22170%22%20font-size%3D%2218%22%20letter-spacing%3D%223%22%3ESTEPHANIE%20TRACHTMAN%20%C2%B7%20EN%20REVISI%C3%93N%3C/text%3E%3C/g%3E%3C/svg%3E");background-repeat:repeat}
@@ -239,16 +251,40 @@ img{-webkit-user-drag:none;user-select:none}
 </header>
 
 <main>
-<section class="hero" id="inicio">
-  <img class="bg" src="img/proyecciones.jpg" alt="">
-  <img class="swirl" src="img/swirl.png" alt="">
-  <div class="wrap">
-    <span class="eyebrow">Agencia creativa de ventas y soluciones</span>
-    <h1>Dando vida a tu <span class="grad">visión</span></h1>
-    <p>Comercializamos banners, stands, escenografías, interiorismo y eventos en textil y aluminio para que tu marca atraiga, conecte y venda.</p>
+<section class="hero" id="inicio" aria-roledescription="carrusel" aria-label="Productos insignia">
+  <div class="slide on" role="group" aria-roledescription="diapositiva" aria-label="1 de 3">
+    <img class="bg" src="img/carrusel/stands.jpg" alt="Stand de exposición con mostrador, sala y gráficos de la marca">
+    <div class="wrap">
+      <span class="eyebrow">Producto insignia 01</span>
+      <h1 class="htitle">Stands para <span class="grad">expos y ferias</span></h1>
+      <p>Diseñamos, fabricamos y montamos tu stand en aluminio y tela, a la medida de tu marca y de tu espacio.</p>
+    </div>
+  </div>
+  <div class="slide" role="group" aria-roledescription="diapositiva" aria-label="2 de 3" aria-hidden="true">
+    <img class="bg" src="img/carrusel/colgantes.jpg" alt="Estructura colgante cuadrada con iluminación de colores sobre un stand" loading="lazy">
+    <div class="wrap">
+      <span class="eyebrow">Producto insignia 02</span>
+      <h2 class="htitle">Estructuras <span class="grad">colgantes</span></h2>
+      <p>Tu marca a la vista desde cualquier punto del recinto, con piezas ligeras que se cuelgan y se iluminan.</p>
+    </div>
+  </div>
+  <div class="slide" role="group" aria-roledescription="diapositiva" aria-label="3 de 3" aria-hidden="true">
+    <img class="bg" src="img/carrusel/domos.jpg" alt="Domo geodésico blanco con lounge en su interior en una expo" loading="lazy">
+    <div class="wrap">
+      <span class="eyebrow">Producto insignia 03</span>
+      <h2 class="htitle">Domos y <span class="grad">formas</span></h2>
+      <p>Espacios envolventes que nadie pasa de largo: domos, túneles y formas orgánicas en tela.</p>
+    </div>
+  </div>
+  <div class="wrap hero-cta">
     <div class="cta">
       <a class="btn" href="#contacto">Cotiza tu proyecto</a>
       <a class="btn ghost" href="#proyectos">Ver proyectos</a>
+    </div>
+    <div class="ctrl">
+      <button type="button" class="arrow" id="prev" aria-label="Anterior">&#8592;</button>
+      <div class="dots" role="tablist" aria-label="Elegir producto"><button type="button" aria-label="Stands" aria-current="true"></button><button type="button" aria-label="Estructuras colgantes"></button><button type="button" aria-label="Domos y formas"></button></div>
+      <button type="button" class="arrow" id="next" aria-label="Siguiente">&#8594;</button>
     </div>
   </div>
 </section>
@@ -502,6 +538,13 @@ function waves(){
 }
 waves();let rt;window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(waves,150);});
 document.addEventListener("contextmenu",e=>{if(e.target.tagName==="IMG")e.preventDefault();});
+</script>
+<script>
+(()=>{const S=[...document.querySelectorAll('.hero .slide')],D=[...document.querySelectorAll('.dots button')];let i=0,t;
+const go=n=>{i=(n+S.length)%S.length;S.forEach((s,k)=>{s.classList.toggle('on',k===i);s.setAttribute('aria-hidden',k===i?'false':'true')});D.forEach((d,k)=>d.setAttribute('aria-current',k===i))};
+const play=()=>{clearInterval(t);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)t=setInterval(()=>go(i+1),6000)};
+document.getElementById('next').onclick=()=>{go(i+1);play()};document.getElementById('prev').onclick=()=>{go(i-1);play()};
+D.forEach((d,k)=>d.onclick=()=>{go(k);play()});const h=document.querySelector('.hero');h.addEventListener('mouseenter',()=>clearInterval(t));h.addEventListener('mouseleave',play);play();})();
 </script>
 </body>
 </html>
